@@ -31,7 +31,7 @@
       "location": "India"
     }
   },
-  "generatedAt": "2026-09-30T13:43:23.745Z",
+  "generatedAt": "2026-12-01T07:57:32.729Z",
   "routes": [
     {
       "type": "page",
@@ -115,6 +115,14 @@
       "summary": "wanted to test the update page, so though might as well log about the biped, this is more of a random update.",
       "tags": [],
       "date": "2026-03-18"
+    },
+    {
+      "type": "articles",
+      "title": "Parallel environments made my trading sim 27% slower",
+      "url": "https://www.lonelyguy.tech/articles/2026-12-01-rl-throughput",
+      "summary": "Eight RL vectorization backends across eight environments, two of them trading sims. On the financial one, every parallel backend lost to a single process.",
+      "tags": [],
+      "date": "2026-12-01"
     },
     {
       "type": "articles",
@@ -212,14 +220,6 @@
     },
     {
       "type": "gallery",
-      "title": "Morse Academy",
-      "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Morse Academy training platform interface",
-      "tags": [],
-      "date": ""
-    },
-    {
-      "type": "gallery",
       "title": "tree.lonelyguy.tech",
       "url": "https://www.lonelyguy.tech/gallery",
       "summary": "Project tree viewer",
@@ -268,6 +268,14 @@
     },
     {
       "type": "gallery",
+      "title": "Morse Academy",
+      "url": "https://www.lonelyguy.tech/gallery",
+      "summary": "Morse Academy training platform interface",
+      "tags": [],
+      "date": ""
+    },
+    {
+      "type": "gallery",
       "title": "Humanoid circuit",
       "url": "https://www.lonelyguy.tech/gallery",
       "summary": "Humanoid robot circuit design",
@@ -292,17 +300,17 @@
     },
     {
       "type": "gallery",
-      "title": "Biped arm simulation",
+      "title": "Biped arm result",
       "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Bipedal robot arm simulation",
+      "summary": "Bipedal robot arm training result",
       "tags": [],
       "date": ""
     },
     {
       "type": "gallery",
-      "title": "Biped arm result",
+      "title": "Biped arm simulation",
       "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Bipedal robot arm training result",
+      "summary": "Bipedal robot arm simulation",
       "tags": [],
       "date": ""
     },
@@ -324,17 +332,17 @@
     },
     {
       "type": "gallery",
-      "title": "Atari Breakout",
+      "title": "Breakout preprocessing",
       "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Atari Breakout game frame",
+      "summary": "Preprocessed Breakout observation frame",
       "tags": [],
       "date": ""
     },
     {
       "type": "gallery",
-      "title": "Breakout preprocessing",
+      "title": "Atari Breakout",
       "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Preprocessed Breakout observation frame",
+      "summary": "Atari Breakout game frame",
       "tags": [],
       "date": ""
     },
