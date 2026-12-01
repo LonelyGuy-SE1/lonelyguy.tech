@@ -25,7 +25,7 @@
     "title": "Gallery",
     "summary": "Visual artifacts from Lonely Guy's robotics, reinforcement learning, cyber environment, and project work.",
     "url": "/gallery",
-    "content": "tree.lonelyguy.tech Version comparison diff Curriculum PDF preview Syntagma dashboard Syntagma agentic editor Shiori extension Morse Academy Humanoid circuit Cybersec OpenEnv Clanker pose Biped arm result Biped arm simulation Biped arm training graph Raijin LOB benchmarks Breakout preprocessing Atari Breakout Damaged 35mm negative Project Halide workbench"
+    "content": "tree.lonelyguy.tech Version comparison diff Curriculum PDF preview Syntagma dashboard Syntagma agentic editor Shiori extension Morse Academy Cybersec OpenEnv Humanoid circuit Raijin LOB benchmarks Biped arm simulation Biped arm result Biped arm training graph Clanker pose Atari Breakout Breakout preprocessing Project Halide workbench Damaged 35mm negative"
   },
   {
     "type": "page",
@@ -80,15 +80,6 @@
     "date": "2026-03-18",
     "tags": [],
     "content": "i have my exams approaching in a week, and have a lot of stuff to work on, including academics and mainly rl and robotics. so i was trying to develop intuition to start working on my design of a humanoid robot. in this process i trained a kinova gen 3 arm (manipulated only 2 degrees of freedom here) to balance at a 45 degree angle using SAC. at this time i was just using matlab as the platform (my lil g asks me to drop using matlab every day ;-;) but i wanted to use it since i was working on a matlab related project. Now coming to the biped, so i started working on it, i could get it walking by using the rl agent designer (dont have the images on me rn).. but i ditched that, am trying to build it using first principles right now. Oh also i played around rl quite a bit this month... but im dropping most of that stuff, and will walk through rl from start, from first principles.. and design it myself from scratch, i can already see it, me having fun getting my agent work on the atari games."
-  },
-  {
-    "type": "articles",
-    "title": "Parallel environments made my trading sim 27% slower",
-    "summary": "Eight RL vectorization backends across eight environments, two of them trading sims. On the financial one, every parallel backend lost to a single process.",
-    "url": "/articles/2026-12-01-rl-throughput",
-    "date": "2026-12-01",
-    "tags": [],
-    "content": "I measured eight environment vectorization backends across eight environments, expecting to confirm the standard advice: more worker processes, more throughput. On a stock trading environment, the advice was wrong by a wide margin. One process did 113,368 environment steps per second. Sixteen worker processes doing the same work managed 83,221. Gymnasium&#39;s async vectorization, the default choice in half the RL codebases I have read, managed 21,592. That is a 5.2x spread on identical hardware, on an environment that takes roughly nine microseconds to step. The overhead of handing work to another process is larger than the work being handed off. What I actually measured Eight backends from five projects: Gymnasium&#39;s sync and async vectorizers, Stable-Baselines3&#39;s dummy and subprocess pools, PufferLib&#39;s serial and multiprocessing backends, EnvPool&#39;s C++ batch environment, and Brax running on the GPU through JAX. Each one steps a vectorized environment with a fixed random action vector. Three timed windows of three seconds per backend, after a one second warmup. No policy network, no optimizer, no reward shaping. This isolates the thing these projects actually compete on. Everything runs inside one Modal container on one resolved dependency set, so no backend gets a newer NumPy or Gymnasium than another. NumPy 2.5.5, Gymnasium 1.3.0, PufferLib 3.0.0, EnvPool 1.2.8, Brax 0.14.2, JAX 0.11.2. The financial environments Two of the eight environments are trading simulations, because that is where the money is and where almost nobody benchmarks this layer. finance/Stocks-v0 wraps gym-anytrading&#39;s StocksEnv : a 30 bar observation window over OHLCV data, two actions, buy or sell. finance/TradingEnv-v0 wraps gym-trading-env&#39;s TradingEnv : three positions, per-step fees and borrow interest, a richer observation. Both run on synthetic OHLCV generated from a seeded geometric random walk. That keeps the run reproducible offline and changes nothing about the cost of a step, which is what is being measured. backend Stocks-v0 TradingEnv-v0 pufferlib-serial 113,368 18,423 sb3-dummy 101,539 13,756 gymnasium-sync 95,843 14,543 pufferlib-multiproc 83,221 24,907 gymnasium-async 21,592 11,187 sb3-subproc 17,935 12,558 On the simpler trading environment, all three process based backends finish behind a single process. On the richer one, PufferLib&#39;s multiprocessing does win, but only by 35 percent over its own serial backend, and Gymnasium&#39;s async vectorizer is still the slowest thing on the board. The same eight backends on games and physics backend Montezuma Breakout Humanoid Bipedal CartPole Pendulum pufferlib-multiproc 14,618 18,927 11,771 22,653 624,358 386,452 envpool-batch 13,117 17,060 16,659 52,036 159,780 152,417 gymnasium-async 8,914 10,067 10,975 12,709 24,506 19,713 sb3-subproc 6,779 7,793 10,010 11,158 11,056 16,030 brax-jax n/a n/a 4,126 n/a n/a n/a pufferlib-serial 1,561 1,674 1,583 3,652 77,756 40,065 gymnasium-sync 1,520 1,617 1,570 3,623 75,243 39,684 sb3-dummy 1,511 1,586 1,540 3,510 55,346 34,871 The single process backends from all three CPU families land within a few percent of each other everywhere. That is the sanity check that the harness measures the same thing regardless of which library built it. Any large gap there would mean I broke something. The spread lives entirely in the parallel backends, and it does not follow one rule. On CartPole, PufferLib&#39;s process pool beats its own serial backend by 8x. On Stocks it loses to it. Both environments step in under fifteen microseconds. So &quot;cheap environment, therefore parallelize&quot; is not a rule you can apply without measuring, because the cost of moving work across a process boundary depends on what that particular environment sends back per step, not just on how fast it computes. I did not chase the exact mechanism in the trading environment. That is the honest part of the finding: the crossover is not predictable from the environment&#39;s shape or its step latency, so anyone quoting a single &quot;fastest backend&quot; is quoting their own environment. The GPU result that flips everything Every number above is at 32 parallel environments, which is a normal training configuration and also a terrible one for a GPU. backend 32 128 512 2048 brax-jax 4,137 14,849 55,769 121,854 envpool-batch 17,467 32,030 52,171 53,749 pufferlib-multiproc 12,089 18,678 32,810 31,415 Brax starts dead last, at a quarter of EnvPool, and finishes 2.3x ahead of it. It does not use cores at all. It batches the entire environment into one XLA computation and runs it on the L4, so throughput grows with batch size until the device saturates. EnvPool and PufferLib flatten out once they have filled 24 cores. If you benchmark a GPU native backend at 32 environments and conclude it is slow, you have benchmarked your batch size. What I would actually do If your environment is expensive per step (rigid body physics, rendering, long horizon simulation), use a batching backend. EnvPool beat everything on BipedalWalker by 2.3x, and MuJoCo Humanoid by 1.4x. If your environment is cheap and you need a lot of them, and you are willing to push the batch into the thousands, a GPU native backend wins by a factor of two or more. If you are building RL for trading, portfolio allocation, or anything else that steps through a pandas frame, test the single process path first. In my measurements the parallel backends were between 27 percent and 5x slower than doing the work inline. You are not compute bound, you are plumbing bound, and adding workers adds plumbing. And whatever you build, measure it. The rankings in this post are real, reproducible, and specific to these eight environments. Yours will differ. Reproduce it Everything is public: github.com/LonelyGuy-SE1/rl-throughput . pip install -e &quot;.[cloud,dev]&quot; modal run modal_app.py Nineteen unit tests, a CI job, and the committed output of the run in results/ . Adding a backend is one function and one registry line. A backend that raises gets recorded with its error instead of killing the run, which is how I found most of what is in this post."
   },
   {
     "type": "articles",
@@ -243,13 +234,6 @@
   },
   {
     "type": "gallery",
-    "title": "Humanoid circuit",
-    "summary": "Humanoid robot circuit design",
-    "url": "/gallery",
-    "content": "gallery/humanoid.circuit.png"
-  },
-  {
-    "type": "gallery",
     "title": "Cybersec OpenEnv",
     "summary": "Cybersec OpenEnv environment visualization",
     "url": "/gallery",
@@ -257,31 +241,10 @@
   },
   {
     "type": "gallery",
-    "title": "Clanker pose",
-    "summary": "Clanker robot pose estimation",
+    "title": "Humanoid circuit",
+    "summary": "Humanoid robot circuit design",
     "url": "/gallery",
-    "content": "gallery/clanker.pose.png"
-  },
-  {
-    "type": "gallery",
-    "title": "Biped arm result",
-    "summary": "Bipedal robot arm training result",
-    "url": "/gallery",
-    "content": "gallery/biped.arm.result.png"
-  },
-  {
-    "type": "gallery",
-    "title": "Biped arm simulation",
-    "summary": "Bipedal robot arm simulation",
-    "url": "/gallery",
-    "content": "gallery/biped.arm.png"
-  },
-  {
-    "type": "gallery",
-    "title": "Biped arm training graph",
-    "summary": "Bipedal robot arm training graph",
-    "url": "/gallery",
-    "content": "gallery/biped.arm.graph.png"
+    "content": "gallery/humanoid.circuit.png"
   },
   {
     "type": "gallery",
@@ -292,10 +255,31 @@
   },
   {
     "type": "gallery",
-    "title": "Breakout preprocessing",
-    "summary": "Preprocessed Breakout observation frame",
+    "title": "Biped arm simulation",
+    "summary": "Bipedal robot arm simulation",
     "url": "/gallery",
-    "content": "gallery/atari.breakout.preprocessing.png"
+    "content": "gallery/biped.arm.png"
+  },
+  {
+    "type": "gallery",
+    "title": "Biped arm result",
+    "summary": "Bipedal robot arm training result",
+    "url": "/gallery",
+    "content": "gallery/biped.arm.result.png"
+  },
+  {
+    "type": "gallery",
+    "title": "Biped arm training graph",
+    "summary": "Bipedal robot arm training graph",
+    "url": "/gallery",
+    "content": "gallery/biped.arm.graph.png"
+  },
+  {
+    "type": "gallery",
+    "title": "Clanker pose",
+    "summary": "Clanker robot pose estimation",
+    "url": "/gallery",
+    "content": "gallery/clanker.pose.png"
   },
   {
     "type": "gallery",
@@ -306,10 +290,10 @@
   },
   {
     "type": "gallery",
-    "title": "Damaged 35mm negative",
-    "summary": "Damaged 35mm negative used to evaluate Project Halide",
+    "title": "Breakout preprocessing",
+    "summary": "Preprocessed Breakout observation frame",
     "url": "/gallery",
-    "content": "assets/halide/real-35mm-negative-banner.jpg"
+    "content": "gallery/atari.breakout.preprocessing.png"
   },
   {
     "type": "gallery",
@@ -317,6 +301,13 @@
     "summary": "Project Halide diagnostic workbench interface",
     "url": "/gallery",
     "content": "assets/halide/halide-app.png"
+  },
+  {
+    "type": "gallery",
+    "title": "Damaged 35mm negative",
+    "summary": "Damaged 35mm negative used to evaluate Project Halide",
+    "url": "/gallery",
+    "content": "assets/halide/real-35mm-negative-banner.jpg"
   },
   {
     "type": "apps",
