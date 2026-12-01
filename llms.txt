@@ -30,7 +30,6 @@ Lonely Guy is building toward autonomous robotic assistants through reinforcemen
 - [Raijin LOB](https://lonelyguy-se1.github.io/Raijin-LOB/): Documentation and public benchmarks for the C++ limit order book engine.
 
 ## Articles
-- [Parallel environments made my trading sim 27% slower](https://www.lonelyguy.tech/articles/2026-12-01-rl-throughput): Eight RL vectorization backends across eight environments, two of them trading sims. On the financial one, every parallel backend lost to a single process.
 - [Syntagma, Building An Agentic Curriculum Lifecycle Management System](https://www.lonelyguy.tech/articles/2026-07-22-syntagma): A production-grade curriculum management platform for PES University: agentic refinement, 36-tool editor with reviewable drafts, git-like versioning, Jinja2-powered A4 PDFs, and a deliberately vanilla frontend.
 - [Project Halide, Building A Small-Model Diagnostic Workbench For Damaged Film](https://www.lonelyguy.tech/articles/2026-06-16-project-halide): An open-weight film diagnostics workbench built around MiniCPM-V 4.6, Nemotron-Mini-4B, real negative failure cases, and a validator that became as important as the model.
 - [Teaching a 1.5B LLM to be a SOC Analyst (Without Burning Down the Network)](https://www.lonelyguy.tech/articles/2026-05-01-llm-soc-analyst): Fine-tuning a 1.5B LLM with GRPO to defend against realistic enterprise attack chains, and the unexpected lessons learned from reward hacking.

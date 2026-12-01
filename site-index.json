@@ -31,7 +31,7 @@
       "location": "India"
     }
   },
-  "generatedAt": "2026-12-01T07:57:32.729Z",
+  "generatedAt": "2026-12-01T12:52:24.100Z",
   "routes": [
     {
       "type": "page",
@@ -115,14 +115,6 @@
       "summary": "wanted to test the update page, so though might as well log about the biped, this is more of a random update.",
       "tags": [],
       "date": "2026-03-18"
-    },
-    {
-      "type": "articles",
-      "title": "Parallel environments made my trading sim 27% slower",
-      "url": "https://www.lonelyguy.tech/articles/2026-12-01-rl-throughput",
-      "summary": "Eight RL vectorization backends across eight environments, two of them trading sims. On the financial one, every parallel backend lost to a single process.",
-      "tags": [],
-      "date": "2026-12-01"
     },
     {
       "type": "articles",
@@ -276,14 +268,6 @@
     },
     {
       "type": "gallery",
-      "title": "Humanoid circuit",
-      "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Humanoid robot circuit design",
-      "tags": [],
-      "date": ""
-    },
-    {
-      "type": "gallery",
       "title": "Cybersec OpenEnv",
       "url": "https://www.lonelyguy.tech/gallery",
       "summary": "Cybersec OpenEnv environment visualization",
@@ -292,33 +276,9 @@
     },
     {
       "type": "gallery",
-      "title": "Clanker pose",
+      "title": "Humanoid circuit",
       "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Clanker robot pose estimation",
-      "tags": [],
-      "date": ""
-    },
-    {
-      "type": "gallery",
-      "title": "Biped arm result",
-      "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Bipedal robot arm training result",
-      "tags": [],
-      "date": ""
-    },
-    {
-      "type": "gallery",
-      "title": "Biped arm simulation",
-      "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Bipedal robot arm simulation",
-      "tags": [],
-      "date": ""
-    },
-    {
-      "type": "gallery",
-      "title": "Biped arm training graph",
-      "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Bipedal robot arm training graph",
+      "summary": "Humanoid robot circuit design",
       "tags": [],
       "date": ""
     },
@@ -332,9 +292,33 @@
     },
     {
       "type": "gallery",
-      "title": "Breakout preprocessing",
+      "title": "Biped arm simulation",
       "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Preprocessed Breakout observation frame",
+      "summary": "Bipedal robot arm simulation",
+      "tags": [],
+      "date": ""
+    },
+    {
+      "type": "gallery",
+      "title": "Biped arm result",
+      "url": "https://www.lonelyguy.tech/gallery",
+      "summary": "Bipedal robot arm training result",
+      "tags": [],
+      "date": ""
+    },
+    {
+      "type": "gallery",
+      "title": "Biped arm training graph",
+      "url": "https://www.lonelyguy.tech/gallery",
+      "summary": "Bipedal robot arm training graph",
+      "tags": [],
+      "date": ""
+    },
+    {
+      "type": "gallery",
+      "title": "Clanker pose",
+      "url": "https://www.lonelyguy.tech/gallery",
+      "summary": "Clanker robot pose estimation",
       "tags": [],
       "date": ""
     },
@@ -348,9 +332,9 @@
     },
     {
       "type": "gallery",
-      "title": "Damaged 35mm negative",
+      "title": "Breakout preprocessing",
       "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Damaged 35mm negative used to evaluate Project Halide",
+      "summary": "Preprocessed Breakout observation frame",
       "tags": [],
       "date": ""
     },
@@ -359,6 +343,14 @@
       "title": "Project Halide workbench",
       "url": "https://www.lonelyguy.tech/gallery",
       "summary": "Project Halide diagnostic workbench interface",
+      "tags": [],
+      "date": ""
+    },
+    {
+      "type": "gallery",
+      "title": "Damaged 35mm negative",
+      "url": "https://www.lonelyguy.tech/gallery",
+      "summary": "Damaged 35mm negative used to evaluate Project Halide",
       "tags": [],
       "date": ""
     },
