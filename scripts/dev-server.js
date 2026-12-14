@@ -16,6 +16,10 @@ const MIME = {
   ".jpeg": "image/jpeg",
   ".png": "image/png",
   ".webp": "image/webp",
+  ".avif": "image/avif",
+  ".gif": "image/gif",
+  ".webm": "video/webm",
+  ".mp4": "video/mp4",
   ".woff": "font/woff",
   ".woff2": "font/woff2",
   ".ico": "image/x-icon",
@@ -34,18 +38,21 @@ function serve404(res) {
 }
 
 const server = http.createServer((req, res) => {
-  let url = req.url.split("?")[0];
-
-  // If no extension, treat as directory/index.html (cleanUrls style)
-  let filePath;
-  if (path.extname(url)) {
-    filePath = path.join(ROOT, url);
-  } else {
-    filePath = path.join(ROOT, url, "index.html");
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+  } catch {
+    serve404(res);
+    return;
   }
 
-  // Security: prevent path traversal
-  if (!filePath.startsWith(ROOT)) {
+  // If no extension, treat as directory/index.html (cleanUrls style)
+  let filePath = path.extname(urlPath)
+    ? path.resolve(ROOT, "." + urlPath)
+    : path.resolve(ROOT, "." + urlPath, "index.html");
+
+  // Security: prevent path traversal outside ROOT
+  if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) {
     serve404(res);
     return;
   }

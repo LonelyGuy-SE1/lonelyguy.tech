@@ -30,19 +30,14 @@
     <link rel="alternate" type="application/rss+xml" title="Lonely Guy - Articles" href="/feed.xml" />
     <link rel="alternate" type="application/feed+json" title="Lonely Guy - Articles" href="/feed.json" />
     <link rel="icon" type="image/jpeg" href="/assets/SE1.jpg" />
-    <link rel="stylesheet" href="/assets/build/main.0cbc198010.css" />
+    <link rel="stylesheet" href="/assets/build/main.fbf0f7ea55.css" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.lonelyguy.tech/#person","name":"Greeshma Surya","alternateName":"Lonely Guy","url":"https://www.lonelyguy.tech","email":"loner@lonelyguy.tech","jobTitle":"CS undergraduate, embodied AI and robotics builder","description":"CS undergrad building toward autonomous robotic assistants through reinforcement learning, robotics, world models, embodied AI, and systems.","sameAs":["https://github.com/LonelyGuy-SE1","https://x.com/lonelyguyse1","https://huggingface.co/Lonelyguyse1","https://orcid.org/0009-0000-7221-863X","https://www.linkedin.com/in/greeshmasurya/","https://www.alphaxiv.org/@greeshma-surya"],"knowsAbout":["Reinforcement Learning","Robotics","Embodied AI","World Models","Deep Learning","Decentralized Systems","Systems","Large Language Models"],"speakable":{"@type":"SpeakableSpecification","cssSelector":[".brand-copy",".hero-text","#hero-title"]}},{"@type":"WebSite","@id":"https://www.lonelyguy.tech/#website","url":"https://www.lonelyguy.tech/","name":"Lonely Guy","description":"Lonely Guy (Greeshma Surya) - CS undergrad building autonomous robotic assistants through reinforcement learning, robotics, world models, and embodied AI. Projects, research, and technical writing on RL, systems, and LLM agents.","publisher":{"@id":"https://www.lonelyguy.tech/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.lonelyguy.tech/search?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://www.lonelyguy.tech/#organization","name":"Lonely Guy","url":"https://www.lonelyguy.tech","logo":"https://www.lonelyguy.tech/assets/SE1.jpg","founder":{"@id":"https://www.lonelyguy.tech/#person"},"sameAs":["https://github.com/LonelyGuy-SE1","https://x.com/lonelyguyse1","https://huggingface.co/Lonelyguyse1","https://orcid.org/0009-0000-7221-863X","https://www.linkedin.com/in/greeshmasurya/","https://www.alphaxiv.org/@greeshma-surya"]}]}</script>
-    <script>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
     <script defer src="/_vercel/insights/script.js"></script>
-<script>
-      window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-    </script>
+    <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
-    
     <a class="skip-link" href="#main">skip to main</a>
     <header class="site-header" id="top">
       <div class="site-width header-inner">
@@ -52,10 +47,7 @@
         </a>
 
         <nav class="breadcrumbs header-breadcrumbs" aria-label="Breadcrumb">
-          <ol class="breadcrumb-list">
-            <li><a href="/" data-scroll-top>home</a></li>
-            <li aria-current="page" id="crumb-current">home</li>
-          </ol>
+          <ol class="breadcrumb-list"><li><a href="/" data-scroll-top>home</a></li><li aria-current="page" id="crumb-current">404</li></ol>
         </nav>
 
         <div class="header-actions">
@@ -84,9 +76,9 @@
     <main class="site-width static-page" id="main">
       
       <div style="text-align:center; padding:4rem 1rem;">
-        <h1 style="font-size:4rem; margin:0 0 0.5rem; color:var(--c-primary);">404</h1>
-        <p style="font-size:1.2rem; color:var(--c-text-secondary); margin:0 0 2rem;">this page doesn't exist.</p>
-        <a href="/" style="display:inline-block; padding:0.6rem 1.4rem; background:var(--c-primary); color:#fff; border-radius:6px; text-decoration:none; font-weight:500;">back to home</a>
+        <h1 style="font-size:4rem; margin:0 0 0.5rem; color:var(--cinnabar);">404</h1>
+        <p style="font-size:1.2rem; color:var(--muted); margin:0 0 2rem;">this page doesn't exist.</p>
+        <a href="/" style="display:inline-block; padding:0.6rem 1.4rem; background:var(--cinnabar); color:var(--black-2); border-radius:6px; text-decoration:none; font-weight:600;">back to home</a>
       </div>
     </main>
     <footer class="site-footer" id="footer" data-nosnippet>
@@ -111,37 +103,38 @@
       var input=document.getElementById("site-search");
       var results=document.getElementById("search-results");
       var idx=null;
+      function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];});}
+      function close(){field.classList.remove("search-field--open");results.hidden=true;trigger.setAttribute("aria-expanded","false");input.value="";}
       if(trigger){
         trigger.addEventListener("click",function(){
-          var open=field.classList.toggle("search-field--open");
-          trigger.setAttribute("aria-expanded",String(open));
-          if(open){setTimeout(function(){input.focus();},100);}
-          else{results.hidden=true;input.value="";}
+          if(field.classList.contains("search-field--open")){close();trigger.focus();}
+          else{field.classList.add("search-field--open");trigger.setAttribute("aria-expanded","true");setTimeout(function(){input.focus();},100);}
         });
       }
       if(input){
         input.addEventListener("input",function(){
           var q=input.value.trim().toLowerCase();
           if(!q){results.hidden=true;return;}
-          if(!idx){
-            fetch("/search-index.json").then(function(r){return r.json();}).then(function(d){idx=d;search(q);}).catch(function(){});
-          }else{search(q);}
+          if(!idx){fetch("/search-index.json").then(function(r){return r.json();}).then(function(d){idx=d;search(q);}).catch(function(){});}
+          else{search(q);}
         });
+        input.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
       }
+      document.addEventListener("click",function(e){if(!e.target.closest(".header-search"))close();});
       function search(q){
         if(!idx)return;
-        var items=idx.filter(function(r){return((r.title||"")+(r.summary||"")+(r.tags||"").join(" ")).toLowerCase().indexOf(q)!==-1;}).slice(0,12);
-        if(!items.length){results.innerHTML='<p class="dynamic-note">no results found.</p>';results.hidden=false;return;}
+        var items=idx.filter(function(r){var tags=Array.isArray(r.tags)?r.tags.join(" "):"";return((r.title||"")+" "+(r.summary||"")+" "+tags).toLowerCase().indexOf(q)!==-1;}).slice(0,12);
+        if(!items.length){results.innerHTML='<div class="search-result-item" style="text-align:center;color:var(--muted);">no results found.</div>';results.hidden=false;return;}
         results.innerHTML=items.map(function(r){
-          var href=r.url||"/";
-          return '<a class="search-result" href="'+href+'"><strong>'+(r.title||"")+'</strong><span>'+(r.summary||"").slice(0,120)+'...</span></a>';
+          var summary=r.summary||"";
+          var snippet=summary.length>120?summary.slice(0,120)+"...":summary;
+          return '<a class="search-result-item" style="text-decoration:none" href="'+esc(r.url||"/")+'"><span class="search-result-type">'+esc(r.type||"page")+'</span><strong>'+esc(r.title||"")+'</strong><span class="search-result-snippet">'+esc(snippet)+'</span></a>';
         }).join("");
         results.hidden=false;
       }
     })();
     </script>
-    <script src="https://js.supascribe.com/v1/loader/nOC91cmI8ZfrfPBUQ1aSbvF7NLf1.js" async></script>
     
-    <script defer src="/assets/build/assistant.2b83d49741.js"></script>
+    <script defer src="/assets/build/assistant.1e5cf4dce3.js"></script>
 </body>
 </html>

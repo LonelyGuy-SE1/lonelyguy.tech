@@ -11,12 +11,13 @@
   function buildContext() {
     var parts = [];
     document.querySelectorAll(".tab-panel").forEach(function (panel) {
-      if (panel.id && panel.innerText) {
+      var text = (panel.innerText || panel.textContent || "").replace(/\s+/g, " ").trim();
+      if (panel.id && text) {
         parts.push(
           "== SECTION: " +
             panel.id.replace("panel-", "").toUpperCase() +
             " ==\n" +
-            panel.innerText.trim(),
+            text,
         );
       }
     });
@@ -186,20 +187,39 @@
     }
   }
 
-  var VALID_TABS = ["home","stack","updates","articles","blogs","images","gallery","projects","contact","now"];
+  var VALID_TABS = ["home", "stack", "updates", "articles", "blogs", "images", "gallery", "projects", "apps", "contact"];
+  var ROUTE_ALIASES = { blogs: "articles", images: "gallery" };
 
   function stripThinking(text) {
     return text.replace(/<think>[\s\S]*?<\/think>/gi, "").replace(/<think>[\s\S]*$/gi, "").trim();
   }
 
-  function renderBotMessage(body, text) {
-    text = stripThinking(text);
-    var div = document.createElement("div");
-    div.className = "assistant-msg assistant-msg--bot";
-    var navRegex = /(?:\u2192|\?)\s*([\w-]+)(?::([\w-]+))?/g;
+  function navigateAction(type, id) {
+    if (typeof window.assistantNavigate === "function") {
+      window.assistantNavigate(type, id);
+      return;
+    }
+    var key = type.toLowerCase();
+    var route = ROUTE_ALIASES[key] || key;
+    if (route === "home") {
+      window.location.href = "/";
+      return;
+    }
+    if (id && (route === "updates" || route === "articles" || route === "projects")) {
+      window.location.href = "/" + route + "/" + encodeURIComponent(id);
+      return;
+    }
+    window.location.href = "/" + route;
+  }
+
+  function populateBotMessage(div, rawText) {
+    var text = stripThinking(rawText);
+    var navRegex = /\u2192\s*([\w-]+)(?::([\w-]+))?/g;
     var match;
     var lastIndex = 0;
     var actions = [];
+
+    div.textContent = "";
 
     while ((match = navRegex.exec(text)) !== null) {
       var tabName = match[1].toLowerCase();
@@ -207,9 +227,7 @@
         continue;
       }
       if (match.index > lastIndex) {
-        div.appendChild(
-          document.createTextNode(text.slice(lastIndex, match.index)),
-        );
+        div.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
       }
       actions.push({ type: match[1], id: match[2] || null });
       lastIndex = match.index + match[0].length;
@@ -231,9 +249,7 @@
             ? "\u2192 " + action.type + ": " + action.id
             : "\u2192 " + action.type;
           btn.addEventListener("click", function () {
-            if (typeof window.assistantNavigate === "function") {
-              window.assistantNavigate(action.type, action.id);
-            }
+            navigateAction(action.type, action.id);
           });
           actionDiv.appendChild(btn);
         })(actions[ai]);
@@ -241,6 +257,13 @@
       div.appendChild(actionDiv);
     }
 
+    return text;
+  }
+
+  function renderBotMessage(body, text) {
+    var div = document.createElement("div");
+    div.className = "assistant-msg assistant-msg--bot";
+    populateBotMessage(div, text);
     body.appendChild(div);
     body.scrollTop = body.scrollHeight;
     return div;
@@ -269,11 +292,13 @@
     }
   }
 
-  function addBotMessage(text) {
+  function addBotMessage(text, persist) {
     var body = document.getElementById("assistant-body");
-    var node = renderBotMessage(body, text);
-    conversation.push({ role: "assistant", content: text });
-    saveConversation();
+    renderBotMessage(body, text);
+    if (persist !== false) {
+      conversation.push({ role: "assistant", content: text });
+      saveConversation();
+    }
   }
 
   function sendMessage(text) {
@@ -296,7 +321,7 @@
       .then(async function (response) {
         if (!response.ok) {
           hideTyping();
-          addBotMessage("couldnt reach the agent. try again?");
+          addBotMessage("couldnt reach the agent. try again?", false);
           return;
         }
 
@@ -307,11 +332,15 @@
 
         hideTyping();
         var data = await response.json();
-        addBotMessage(data.reply || "couldnt get an answer. try again?");
+        if (data.reply) {
+          addBotMessage(data.reply, true);
+        } else {
+          addBotMessage("couldnt get an answer. try again?", false);
+        }
       })
       .catch(function () {
         hideTyping();
-        addBotMessage("something went wrong. try again?");
+        addBotMessage("something went wrong. try again?", false);
       });
   }
 
@@ -327,7 +356,6 @@
     var reader = response.body.getReader();
     var decoder = new TextDecoder();
     var buffer = "";
-    var navActions = [];
     var textNode = document.createTextNode("");
     msgDiv.appendChild(textNode);
 
@@ -360,58 +388,13 @@
       console.error("Stream read error:", err);
     }
 
-    fullText = stripThinking(fullText);
-
-    var navRegex = /(?:\u2192|\?)\s*([\w-]+)(?::([\w-]+))?/g;
-    var match;
-    while ((match = navRegex.exec(fullText)) !== null) {
-      var tabName = match[1].toLowerCase();
-      if (VALID_TABS.indexOf(tabName) !== -1) {
-        navActions.push({ type: match[1], id: match[2] || null });
-      }
+    var cleanText = populateBotMessage(msgDiv, fullText);
+    if (cleanText) {
+      conversation.push({ role: "assistant", content: cleanText });
+      saveConversation();
+    } else {
+      msgDiv.textContent = "something went wrong. try again?";
     }
-
-    // Rebuild msgDiv content: strip nav markers from displayed text, keep only plain text
-    if (navActions.length) {
-      msgDiv.removeChild(textNode);
-      var cleanLastIndex = 0;
-      var cleanParts = [];
-      navRegex.lastIndex = 0;
-      while ((match = navRegex.exec(fullText)) !== null) {
-        if (match.index > cleanLastIndex) {
-          cleanParts.push(fullText.slice(cleanLastIndex, match.index));
-        }
-        cleanLastIndex = match.index + match[0].length;
-      }
-      if (cleanLastIndex < fullText.length) {
-        cleanParts.push(fullText.slice(cleanLastIndex));
-      }
-      var cleanTextNode = document.createTextNode(cleanParts.join(""));
-      msgDiv.appendChild(cleanTextNode);
-
-      var actionDiv = document.createElement("div");
-      actionDiv.className = "assistant-actions";
-      for (var ai = 0; ai < navActions.length; ai++) {
-        (function (action) {
-          var btn = document.createElement("button");
-          btn.className = "assistant-action-btn";
-          btn.type = "button";
-          btn.textContent = action.id
-            ? "\u2192 " + action.type + ": " + action.id
-            : "\u2192 " + action.type;
-          btn.addEventListener("click", function () {
-            if (typeof window.assistantNavigate === "function") {
-              window.assistantNavigate(action.type, action.id);
-            }
-          });
-          actionDiv.appendChild(btn);
-        })(navActions[ai]);
-      }
-      msgDiv.appendChild(actionDiv);
-    }
-
-    conversation.push({ role: "assistant", content: fullText });
-    saveConversation();
     body.scrollTop = body.scrollHeight;
   }
 

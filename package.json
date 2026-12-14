@@ -15,7 +15,8 @@
   "devDependencies": {
     "@gsc-cli/cli": "^0.0.4",
     "lighthouse": "^12.6.1",
-    "sharp": "^0.33.0"
+    "sharp": "^0.33.0",
+    "simple-icons": "^16.41.0"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

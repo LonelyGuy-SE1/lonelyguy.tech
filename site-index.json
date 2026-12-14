@@ -31,7 +31,7 @@
       "location": "India"
     }
   },
-  "generatedAt": "2026-12-01T12:52:24.100Z",
+  "generatedAt": "2026-12-14T14:40:52.881Z",
   "routes": [
     {
       "type": "page",
@@ -53,7 +53,7 @@
       "type": "page",
       "title": "Contact",
       "url": "https://www.lonelyguy.tech/contact",
-      "summary": "Canonical links and contact routes for lonely guy across GitHub, X, Hugging Face, ORCID, LinkedIn, email, and Discord.",
+      "summary": "Canonical links and contact routes for lonely guy across GitHub, X, Hugging Face, LinkedIn, email, and Discord.",
       "tags": [],
       "date": ""
     },
@@ -112,7 +112,7 @@
       "type": "updates",
       "title": "playing around with an arm and a biped and rl",
       "url": "https://www.lonelyguy.tech/updates/2026-03-18-biped",
-      "summary": "wanted to test the update page, so though might as well log about the biped, this is more of a random update.",
+      "summary": "wanted to test the update page, so thought might as well log about the biped, this is more of a random update.",
       "tags": [],
       "date": "2026-03-18"
     },
@@ -284,6 +284,14 @@
     },
     {
       "type": "gallery",
+      "title": "Clanker pose",
+      "url": "https://www.lonelyguy.tech/gallery",
+      "summary": "Clanker robot pose estimation",
+      "tags": [],
+      "date": ""
+    },
+    {
+      "type": "gallery",
       "title": "Raijin LOB benchmarks",
       "url": "https://www.lonelyguy.tech/gallery",
       "summary": "Raijin LOB benchmark brief",
@@ -316,14 +324,6 @@
     },
     {
       "type": "gallery",
-      "title": "Clanker pose",
-      "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Clanker robot pose estimation",
-      "tags": [],
-      "date": ""
-    },
-    {
-      "type": "gallery",
       "title": "Atari Breakout",
       "url": "https://www.lonelyguy.tech/gallery",
       "summary": "Atari Breakout game frame",
@@ -340,17 +340,17 @@
     },
     {
       "type": "gallery",
-      "title": "Project Halide workbench",
+      "title": "Damaged 35mm negative",
       "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Project Halide diagnostic workbench interface",
+      "summary": "Damaged 35mm negative used to evaluate Project Halide",
       "tags": [],
       "date": ""
     },
     {
       "type": "gallery",
-      "title": "Damaged 35mm negative",
+      "title": "Project Halide workbench",
       "url": "https://www.lonelyguy.tech/gallery",
-      "summary": "Damaged 35mm negative used to evaluate Project Halide",
+      "summary": "Project Halide diagnostic workbench interface",
       "tags": [],
       "date": ""
     },

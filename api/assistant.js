@@ -15,8 +15,10 @@ module.exports = async (req, res) => {
   const models = modelsRaw.split(",").map((m) => m.trim());
   const reasoning = process.env.ASSISTANT_REASONING !== "false";
   const reasoningEffort = process.env.ASSISTANT_REASONING_EFFORT || "high";
-  const maxTokens = parseInt(process.env.ASSISTANT_MAX_TOKENS || "768", 10);
-  const temperature = parseFloat(process.env.ASSISTANT_TEMPERATURE || "0.7");
+  const parsedMaxTokens = parseInt(process.env.ASSISTANT_MAX_TOKENS || "768", 10);
+  const maxTokens = Number.isFinite(parsedMaxTokens) && parsedMaxTokens > 0 ? parsedMaxTokens : 768;
+  const parsedTemp = parseFloat(process.env.ASSISTANT_TEMPERATURE || "0.7");
+  const temperature = Number.isFinite(parsedTemp) ? parsedTemp : 0.7;
   const referer = process.env.ASSISTANT_REFERER_URL || "https://lonelyguy.tech";
   const siteTitle = process.env.ASSISTANT_SITE_TITLE || "Lonely Guy";
 
@@ -40,7 +42,7 @@ module.exports = async (req, res) => {
     fullSystemPrompt += "\n\nCONTEXT INFORMATION:\n" + contextString;
   }
   
-  fullSystemPrompt += "\n\nCRITICAL FORMATTING INSTRUCTIONS:\n- Keep your answers concise, natural, and helpful.\n- Use standard markdown formatting.\n- NEVER include <think> tags, internal reasoning, or chain-of-thought in your output. These must never appear in your response.\n- For simple greetings or casual questions, reply conversationally and briefly in 1-2 sentences.\n- For navigation actions, use the → arrow followed by a valid tab name. Valid tabs: home, stack, updates, articles/blogs, gallery, projects, contact, now.\n- Example: → projects:project-halide or → updates\n- Only use → with VALID tab names listed above. Never use → with other words.\n- You MUST include navigation suggestions when relevant. For example, after greeting someone, suggest they check out relevant sections.";
+  fullSystemPrompt += "\n\nCRITICAL FORMATTING INSTRUCTIONS:\n- Keep your answers concise, natural, and helpful.\n- Use standard markdown formatting.\n- NEVER include <think> tags, internal reasoning, or chain-of-thought in your output. These must never appear in your response.\n- For simple greetings or casual questions, reply conversationally and briefly in 1-2 sentences.\n- For navigation actions, use the → arrow followed by a valid tab name. Valid tabs: home, stack, updates, articles, gallery, projects, apps, contact.\n- Example: → projects:project-halide or → updates\n- Only use → with VALID tab names listed above. Never use → with other words.\n- You MUST include navigation suggestions when relevant. For example, after greeting someone, suggest they check out relevant sections.";
 
   const openRouterMessages = [
     { role: "system", content: fullSystemPrompt }
@@ -146,6 +148,42 @@ async function jsonResponse(response, res) {
   return res.status(200).json({ reply: reply });
 }
 
+function extractVisibleText(token, state) {
+  let remaining = token;
+  let visible = "";
+
+  while (remaining) {
+    if (state.inThinking) {
+      state.thinkingBuffer += remaining;
+      const closeIdx = state.thinkingBuffer.search(/<\/think>/i);
+      if (closeIdx === -1) {
+        // Keep only a small tail so a split closing tag is never missed
+        if (state.thinkingBuffer.length > 16) {
+          state.thinkingBuffer = state.thinkingBuffer.slice(-16);
+        }
+        break;
+      }
+      remaining = state.thinkingBuffer.slice(closeIdx + 8);
+      state.inThinking = false;
+      state.thinkingBuffer = "";
+      continue;
+    }
+
+    const openIdx = remaining.search(/<think>/i);
+    if (openIdx === -1) {
+      visible += remaining;
+      break;
+    }
+
+    if (openIdx > 0) visible += remaining.slice(0, openIdx);
+    state.inThinking = true;
+    state.thinkingBuffer = "";
+    remaining = remaining.slice(openIdx + 7);
+  }
+
+  return visible;
+}
+
 async function streamResponse(response, res) {
   res.writeHead(200, {
     "Content-Type": "text/event-stream",
@@ -156,8 +194,7 @@ async function streamResponse(response, res) {
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
-  let inThinking = false;
-  let thinkingBuffer = "";
+  const thinkState = { inThinking: false, thinkingBuffer: "" };
 
   try {
     while (true) {
@@ -181,40 +218,10 @@ async function streamResponse(response, res) {
           const token = chunk.choices?.[0]?.delta?.content || "";
           if (!token) continue;
 
-          if (inThinking) {
-            thinkingBuffer += token;
-            const closeIdx = thinkingBuffer.indexOf("</think>");
-            if (closeIdx !== -1) {
-              inThinking = false;
-              thinkingBuffer = "";
-            }
-            continue;
+          const visible = extractVisibleText(token, thinkState);
+          if (visible) {
+            res.write("data: " + JSON.stringify({ token: visible }) + "\n\n");
           }
-
-          // Check if this token opens a thinking block
-          const openIdx = token.indexOf("<think>");
-          if (openIdx !== -1) {
-            // Send any content before the tag
-            if (openIdx > 0) {
-              res.write("data: " + JSON.stringify({ token: token.slice(0, openIdx) }) + "\n\n");
-            }
-            // Start thinking - buffer the rest
-            inThinking = true;
-            thinkingBuffer = token.slice(openIdx + 7);
-            // Check if the thinking block closes in the same token
-            const closeIdx = thinkingBuffer.indexOf("</think>");
-            if (closeIdx !== -1) {
-              inThinking = false;
-              const after = thinkingBuffer.slice(closeIdx + 8);
-              thinkingBuffer = "";
-              if (after) {
-                res.write("data: " + JSON.stringify({ token: after }) + "\n\n");
-              }
-            }
-            continue;
-          }
-
-          res.write("data: " + JSON.stringify({ token: token }) + "\n\n");
         } catch (e) {}
       }
     }
