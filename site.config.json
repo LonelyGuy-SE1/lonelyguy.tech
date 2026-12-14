@@ -66,12 +66,6 @@
       "rel": "me"
     },
     {
-      "label": "ORCID",
-      "url": "https://orcid.org/0009-0000-7221-863X",
-      "rel": "me",
-      "icon": "/assets/icons/orcid.svg"
-    },
-    {
       "label": "Substack",
       "url": "https://lonelyguyse1.substack.com",
       "rel": "me"
@@ -80,24 +74,7 @@
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/greeshmasurya/",
       "rel": "me"
-    },
-    {
-      "label": "AlphaXiv",
-      "url": "https://www.alphaxiv.org/@greeshma-surya",
-      "rel": "me",
-      "icon": "/assets/icons/alphaxiv.png"
-    },
-    {
-      "label": "npm",
-      "url": "https://www.npmjs.com/~lonelyguy",
-      "rel": "me",
-      "icon": "/assets/icons/npm.svg"
-    },
-    {
-      "label": "Google Dev",
-      "url": "https://g.dev/lonelyguyse1",
-      "rel": "me",
-      "icon": "/assets/icons/google.svg"
     }
+
   ]
 }

@@ -16,7 +16,7 @@
   {
     "type": "page",
     "title": "Contact",
-    "summary": "Canonical links and contact routes for lonely guy across GitHub, X, Hugging Face, ORCID, LinkedIn, email, and Discord.",
+    "summary": "Canonical links and contact routes for lonely guy across GitHub, X, Hugging Face, LinkedIn, email, and Discord.",
     "url": "/contact",
     "content": ""
   },
@@ -25,7 +25,7 @@
     "title": "Gallery",
     "summary": "Visual artifacts from Lonely Guy's robotics, reinforcement learning, cyber environment, and project work.",
     "url": "/gallery",
-    "content": "tree.lonelyguy.tech Version comparison diff Curriculum PDF preview Syntagma dashboard Syntagma agentic editor Shiori extension Morse Academy Cybersec OpenEnv Humanoid circuit Raijin LOB benchmarks Biped arm simulation Biped arm result Biped arm training graph Clanker pose Atari Breakout Breakout preprocessing Project Halide workbench Damaged 35mm negative"
+    "content": "tree.lonelyguy.tech Version comparison diff Curriculum PDF preview Syntagma dashboard Syntagma agentic editor Shiori extension Morse Academy Cybersec OpenEnv Humanoid circuit Clanker pose Raijin LOB benchmarks Biped arm simulation Biped arm result Biped arm training graph Atari Breakout Breakout preprocessing Damaged 35mm negative Project Halide workbench"
   },
   {
     "type": "page",
@@ -75,7 +75,7 @@
   {
     "type": "updates",
     "title": "playing around with an arm and a biped and rl",
-    "summary": "wanted to test the update page, so though might as well log about the biped, this is more of a random update.",
+    "summary": "wanted to test the update page, so thought might as well log about the biped, this is more of a random update.",
     "url": "/updates/2026-03-18-biped",
     "date": "2026-03-18",
     "tags": [],
@@ -248,6 +248,13 @@
   },
   {
     "type": "gallery",
+    "title": "Clanker pose",
+    "summary": "Clanker robot pose estimation",
+    "url": "/gallery",
+    "content": "gallery/clanker.pose.png"
+  },
+  {
+    "type": "gallery",
     "title": "Raijin LOB benchmarks",
     "summary": "Raijin LOB benchmark brief",
     "url": "/gallery",
@@ -276,13 +283,6 @@
   },
   {
     "type": "gallery",
-    "title": "Clanker pose",
-    "summary": "Clanker robot pose estimation",
-    "url": "/gallery",
-    "content": "gallery/clanker.pose.png"
-  },
-  {
-    "type": "gallery",
     "title": "Atari Breakout",
     "summary": "Atari Breakout game frame",
     "url": "/gallery",
@@ -297,17 +297,17 @@
   },
   {
     "type": "gallery",
-    "title": "Project Halide workbench",
-    "summary": "Project Halide diagnostic workbench interface",
-    "url": "/gallery",
-    "content": "assets/halide/halide-app.png"
-  },
-  {
-    "type": "gallery",
     "title": "Damaged 35mm negative",
     "summary": "Damaged 35mm negative used to evaluate Project Halide",
     "url": "/gallery",
     "content": "assets/halide/real-35mm-negative-banner.jpg"
+  },
+  {
+    "type": "gallery",
+    "title": "Project Halide workbench",
+    "summary": "Project Halide diagnostic workbench interface",
+    "url": "/gallery",
+    "content": "assets/halide/halide-app.png"
   },
   {
     "type": "apps",

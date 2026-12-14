@@ -462,14 +462,6 @@ summary,
   align-items: center;
 }
 
-.static-header-nav {
-  margin-left: auto;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.8rem;
-}
-
 .header-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -732,18 +724,6 @@ summary,
   box-shadow: inset 0 1px 0 rgba(255, 139, 83, 0.09);
 }
 
-.stack-card--primary {
-  border-color: var(--line-strong);
-  background:
-    linear-gradient(135deg, rgba(255, 107, 53, 0.12), rgba(196, 40, 74, 0.055)),
-    rgba(0, 5, 0, 0.5);
-}
-
-.stack-card--wide {
-  grid-column: 1 / -1;
-  min-height: auto;
-}
-
 .stack-card-head {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -799,18 +779,39 @@ summary,
 }
 
 .skill-badge {
-  display: block;
+  display: inline-flex;
+  align-items: center;
   width: auto;
   max-width: 100%;
-  height: 2rem;
-  border: 1px solid rgba(255, 139, 83, 0.18);
+  height: 1.4rem;
+  padding: 0 0.48rem;
+  border: 1px solid color-mix(in srgb, var(--badge, var(--cinnabar)) 42%, transparent);
   border-radius: 3px;
-  background: rgba(14, 4, 3, 0.84);
+  background: var(--badge, #333);
+  color: var(--badge-fg, #fff);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.skill-badge-logo {
+  width: 0.82rem;
+  height: 0.82rem;
+  margin-right: 0.35rem;
+  flex: 0 0 auto;
+  display: block;
+  fill: currentColor;
+  overflow: visible;
 }
 
 .skill-badge--hot {
   border-color: var(--line-strong);
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
 .stack-note {
@@ -923,10 +924,6 @@ summary,
   flex-shrink: 0;
 }
 
-.contact-action-icon--substack {
-  color: var(--amber);
-}
-
 .contact-action-body {
   display: grid;
   gap: 0.15rem;
@@ -1008,22 +1005,6 @@ textarea.contact-field {
 .contact-send-btn:focus-visible {
   border-color: var(--amber);
   box-shadow: 0 0 0 2px rgba(232, 125, 47, 0.15);
-}
-
-/* Substack widget (Supascribe) */
-.contact-substack-widget {
-  grid-template-columns: 1fr;
-  gap: 0.75rem;
-}
-
-.contact-substack-widget .contact-action-icon,
-.contact-substack-widget .contact-action-body {
-  display: inline-grid;
-  grid-column: 1 / -1;
-}
-
-[data-supascribe-embed-id] {
-  width: 100%;
 }
 
 .updates-layout {
@@ -1590,6 +1571,7 @@ textarea.contact-field {
   margin: 0;
   border: 1px solid var(--line);
   background: rgba(14, 4, 3, 0.45);
+  animation: fade-slide-in 0.35s ease both;
 }
 
 .gallery-trigger {
@@ -1599,10 +1581,6 @@ textarea.contact-field {
   border: 0;
   background: transparent;
   cursor: zoom-in;
-}
-
-.gallery-item {
-  animation: fade-slide-in 0.35s ease both;
 }
 
 .gallery-item:nth-child(2) {
@@ -1902,10 +1880,6 @@ textarea.contact-field {
     grid-template-columns: 1fr;
   }
 
-  .stack-card--wide {
-    grid-column: auto;
-  }
-
   .hero h1 {
     max-width: 14ch;
   }
@@ -1975,7 +1949,8 @@ textarea.contact-field {
   }
 
   .skill-badge {
-    height: 1.85rem;
+    height: 1.3rem;
+    font-size: 0.64rem;
   }
 
   .social-list li,
@@ -2081,22 +2056,8 @@ textarea.contact-field {
 }
 
 .reader-stack-badges .skill-badge {
-  display: inline-block;
-  height: 1.3rem;
-  border: none;
-  background: transparent;
+  height: 1.2rem;
   box-shadow: none;
-}
-
-.reader-stack-badge {
-  display: inline-block;
-  padding: 0.15rem 0.5rem;
-  border-radius: 3px;
-  background: var(--gold-glow);
-  border: 1px solid var(--gold-line);
-  color: var(--text-gold);
-  font-size: 0.72rem;
-  font-weight: 500;
 }
 
 .reader-metrics {
